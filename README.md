@@ -51,9 +51,5 @@ yet `xcodebuild -list` on that SPM package emits the same
 - macOS 26.5, Node 24.14.1, CocoaPods 1.16.2
 - `npx expo-doctor@latest`: 21/21 checks passed
 
-## Related
-
-- expo/expo#46242 — expo-modules-jsi build fails on Xcode 26.0.1 (Swift `weak let`/`Sendable`).
-  Distinct symptom: on Xcode 26.5 the Swift compile errors are not reached; the nested
-  xcframework build short-circuits earlier on empty supported platforms.
-- expo/expo#46121 — other Xcode 26.5-specific regression (works on 26.4.1).
+The nested build never reaches Swift compilation — it short-circuits on empty supported
+platforms during scheme/destination resolution.
